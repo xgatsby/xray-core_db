@@ -6,6 +6,17 @@ output/
 # Temporary build files
 temp/
 
+# Cloned external repositories (tidak perlu di-commit)
+geoip/
+domain-list-community/
+domain-db/
+
+# Personal config files (V2RayNG, Xray-core configs)
+vlessreality_exclave.json
+*_exclave.json
+*personal*.json
+*private*.json
+
 # Python
 __pycache__/
 *.pyc
