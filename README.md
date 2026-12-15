@@ -17,14 +17,15 @@ Dua file runtime:
 
 ## Status Proyek
 
-**Current Phase:** Tahap 2 - Build GeoIP ✅
+**Current Phase:** Tahap 3 - Build Geosite ✅
 
 - ✅ Struktur folder dibuat
 - ✅ Inspection script dibuat
 - ✅ Database `ip66.mmdb` terverifikasi valid untuk GeoIP JP
-- ✅ **GeoIP `jp.dat` berhasil dibuild** (97.21 KB, SHA256: 272AF81...)
-- ⚠️  **Perlu testing di Xray-core/V2RayNG untuk validasi runtime**
-- ⏳ Menunggu instruksi untuk lanjut Tahap 3: Build Geosite
+- ✅ **GeoIP `jp.dat` berhasil dibuild** (97.21 KB)
+- ✅ **Geosite `geosite.dat` berhasil dibuild** (9.56 KB, 2 kategori: jp & geo-jp)
+- ⚠️  **Perlu testing di Xray-core/V2RayNG untuk validasi runtime kedua file**
+- ⏳ Siap untuk testing & deployment
 
 ## Struktur Folder
 
@@ -59,21 +60,28 @@ Lihat: [docs/SOURCES.md](docs/SOURCES.md)
 python scripts/build_geoip.py
 ```
 
-Output: `output/jp.dat`
+Output: `output/jp.dat` (97.21 KB)
 
-### 3. Validate GeoIP
+### 3. Build Geosite
+
+```bash
+python scripts/build_geosite.py
+```
+
+Output: `output/geosite.dat` (9.56 KB)
+
+### 4. Validate Files
 
 ```bash
 python scripts/validate_geoip.py
+python scripts/validate_geosite.py
 ```
 
-Hasil: Checksum dan basic validation
+Hasil: Checksums dan basic validation
 
-### 4. Build Geosite (Coming Soon)
+### 5. Test dengan Xray-core (Manual)
 
-```bash
-python scripts/build_geosite.py  # Tahap 3
-```
+Copy kedua file ke Xray-core assets directory dan configure routing.
 
 ## Prinsip Proyek
 
@@ -99,9 +107,10 @@ python scripts/build_geosite.py  # Tahap 3
 - [Struktur Folder](docs/STRUCTURE.md)
 - [Sumber Database](docs/SOURCES.md)
 - [Build GeoIP](docs/BUILD_GEOIP.md) ✅
+- [Build Geosite](docs/BUILD_GEOSITE.md) ✅
 - [Project Charter](xray-core_db-project-charter-v1.0.md) (jika ada di root)
 
 ---
 
 **Last Updated:** 2026-12-15  
-**Version:** 0.2.0 (Tahap 2 completed - GeoIP built)
+**Version:** 0.3.0 (Tahap 3 completed - Both GeoIP & Geosite built)
