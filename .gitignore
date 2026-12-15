@@ -1,10 +1,26 @@
-# Build outputs
-output/
-*.dat
+# Build outputs (allow output/*.dat for V2RayNG GitHub raw download)
+output/*.log
 *.log
+
+# Allow these for V2RayNG remote download
+!output/jp.dat
+!output/geosite.dat
 
 # Temporary build files
 temp/
+
+# Cloned external repositories (tidak perlu di-commit)
+geoip/
+domain-list-community/
+domain-db/
+
+# Personal config files (V2RayNG, Xray-core configs)
+vlessreality_exclave.json
+vlessreality_with_custom_dat.json
+*_exclave.json
+*_custom*.json
+*personal*.json
+*private*.json
 
 # Python
 __pycache__/
