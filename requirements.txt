@@ -1,0 +1,7 @@
+# Requirements for xray-core_db
+
+# MMDB reader for GeoIP inspection and extraction
+maxminddb>=2.0.0
+
+# Future dependencies (uncomment when needed):
+# protobuf>=3.20.0  # For reading/writing Xray .dat format

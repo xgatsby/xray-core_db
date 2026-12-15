@@ -1,0 +1,24 @@
+# Build outputs
+output/
+*.dat
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Large source databases (keep locally, don't commit)
+# Users download these separately
+*.mmdb
+
+# Test artifacts
+test_results/

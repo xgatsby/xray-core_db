@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-12-15",
+  "geoip": {
+    "primary_source": {
+      "file": "ip66.mmdb",
+      "location": "D:\\Geoip&Geosites Database\\database\\ip66.mmdb",
+      "format": "mmdb",
+      "database_type": "Globio-Country-ASN",
+      "verified": true,
+      "has_jp_data": true,
+      "country_field_path": "country.iso_code",
+      "notes": "Valid MMDB with confirmed JP records"
+    }
+  },
+  "geosite": {
+    "sources": [
+      {
+        "name": "v2fly-domain-list",
+        "category_for": "jp",
+        "url": "https://github.com/v2fly/domain-list-community",
+        "type": "git",
+        "notes": "Will be downloaded/processed when building Geosite"
+      },
+      {
+        "name": "cloudchaser-domain-db",
+        "category_for": "geo-jp",
+        "url": "https://github.com/Team-CloudChaser/domain-db",
+        "path": "source/geo-jp",
+        "type": "git",
+        "notes": "Will be downloaded/processed when building Geosite"
+      }
+    ]
+  }
+}
