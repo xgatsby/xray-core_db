@@ -17,12 +17,14 @@ Dua file runtime:
 
 ## Status Proyek
 
-**Current Phase:** Tahap 1 - Inspeksi Database ✅
+**Current Phase:** Tahap 2 - Build GeoIP ✅
 
 - ✅ Struktur folder dibuat
 - ✅ Inspection script dibuat
 - ✅ Database `ip66.mmdb` terverifikasi valid untuk GeoIP JP
-- ⏳ Menunggu instruksi untuk lanjut Tahap 2: Build GeoIP
+- ✅ **GeoIP `jp.dat` berhasil dibuild** (97.21 KB, SHA256: 272AF81...)
+- ⚠️  **Perlu testing di Xray-core/V2RayNG untuk validasi runtime**
+- ⏳ Menunggu instruksi untuk lanjut Tahap 3: Build Geosite
 
 ## Struktur Folder
 
@@ -51,10 +53,25 @@ Hasil: `logs/inspection_report.txt`
 
 Lihat: [docs/SOURCES.md](docs/SOURCES.md)
 
-### 3. Build (Coming Soon)
+### 2. Build GeoIP
 
 ```bash
-python scripts/build_geoip.py    # Tahap 2
+python scripts/build_geoip.py
+```
+
+Output: `output/jp.dat`
+
+### 3. Validate GeoIP
+
+```bash
+python scripts/validate_geoip.py
+```
+
+Hasil: Checksum dan basic validation
+
+### 4. Build Geosite (Coming Soon)
+
+```bash
 python scripts/build_geosite.py  # Tahap 3
 ```
 
@@ -81,9 +98,10 @@ python scripts/build_geosite.py  # Tahap 3
 
 - [Struktur Folder](docs/STRUCTURE.md)
 - [Sumber Database](docs/SOURCES.md)
+- [Build GeoIP](docs/BUILD_GEOIP.md) ✅
 - [Project Charter](xray-core_db-project-charter-v1.0.md) (jika ada di root)
 
 ---
 
 **Last Updated:** 2026-12-15  
-**Version:** 0.1.0 (Tahap 1 completed)
+**Version:** 0.2.0 (Tahap 2 completed - GeoIP built)

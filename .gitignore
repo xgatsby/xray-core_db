@@ -3,6 +3,9 @@ output/
 *.dat
 *.log
 
+# Temporary build files
+temp/
+
 # Python
 __pycache__/
 *.pyc
