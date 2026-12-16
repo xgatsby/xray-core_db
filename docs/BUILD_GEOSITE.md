@@ -4,6 +4,16 @@
 
 Tahap 3 berhasil menghasilkan file `geosite.dat` yang berisi database domain Jepang dengan 2 kategori berbeda.
 
+## Decision: Why Build from External Sources?
+
+**Existing geosite.dat inspection** (`D:\Geoip&Geosites Database\database\geosite.dat`):
+- Size: 348.37 KB
+- Categories: 20 (mostly Russian + general categories: CATEGORY-RU, TLD-RU, ads, games, speedtest, porn)
+- **Missing**: `jp` and `geo-jp` categories
+- Inspection tool: `scripts/inspect_geosite_existing.py`
+
+**Conclusion**: Existing geosite.dat cannot be used as it lacks Japan-specific categories required by project charter. Must build from V2Fly Domain List Community + CloudChaser domain-db as specified in charter section 4.2.
+
 ## Build Information
 
 **Date:** 2026-12-15  

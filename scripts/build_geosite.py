@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Geosite Builder Script
 
@@ -72,7 +72,7 @@ def clone_or_update_repo(repo_url, target_dir, name):
                 text=True,
                 check=True
             )
-            log(f"✅ {name} updated")
+            log(f"âœ… {name} updated")
             return True
         except subprocess.CalledProcessError as e:
             log(f"WARNING: Failed to pull {name}: {e.stderr}")
@@ -86,7 +86,7 @@ def clone_or_update_repo(repo_url, target_dir, name):
                 text=True,
                 check=True
             )
-            log(f"✅ {name} cloned")
+            log(f"âœ… {name} cloned")
             return True
         except subprocess.CalledProcessError as e:
             log(f"ERROR: Failed to clone {name}: {e.stderr}")
@@ -173,7 +173,7 @@ def create_jp_category():
                 f.write(f"# Include: {source}\n")
                 f.write(f"include:{source}\n\n")
     
-    log(f"✅ Created jp category: {jp_file}")
+    log(f"âœ… Created jp category: {jp_file}")
     log(f"   Total files copied: {len(copied)}")
     return True
 
@@ -201,7 +201,7 @@ def create_geojp_category():
         dst.write(f"# Generated: {datetime.now().isoformat()}\n\n")
         dst.write(content)
     
-    log(f"✅ Created geo-jp category: {geojp_file}")
+    log(f"âœ… Created geo-jp category: {geojp_file}")
     return True
 
 def build_geosite_dat():
@@ -232,7 +232,7 @@ def build_geosite_dat():
             errors='replace',
             timeout=300
         )
-        log("✅ Build completed successfully")
+        log("âœ… Build completed successfully")
         log(result.stdout if result.stdout else "Build completed")
         
         if result.stderr:
@@ -257,11 +257,11 @@ def verify_output():
     
     if output_file.exists():
         size_kb = output_file.stat().st_size / 1024
-        log(f"✅ Output file created: {output_file}")
+        log(f"âœ… Output file created: {output_file}")
         log(f"   Size: {size_kb:.2f} KB")
         return True
     else:
-        log(f"❌ Output file not found: {output_file}")
+        log(f"âŒ Output file not found: {output_file}")
         return False
 
 def main():
@@ -277,7 +277,7 @@ def main():
     if not check_go_installed():
         log("")
         log("=" * 80)
-        log("⚠️  PREREQUISITES MISSING")
+        log("âš ï¸  PREREQUISITES MISSING")
         log("Please install Go from: https://go.dev/dl/")
         log("=" * 80)
         return 1
@@ -326,7 +326,7 @@ def main():
     if not build_geosite_dat():
         log("")
         log("=" * 80)
-        log("❌ BUILD FAILED")
+        log("âŒ BUILD FAILED")
         log("=" * 80)
         return 1
     
@@ -336,13 +336,13 @@ def main():
     if not verify_output():
         log("")
         log("=" * 80)
-        log("❌ OUTPUT VERIFICATION FAILED")
+        log("âŒ OUTPUT VERIFICATION FAILED")
         log("=" * 80)
         return 1
     
     log("")
     log("=" * 80)
-    log("✅ BUILD SUCCESS")
+    log("âœ… BUILD SUCCESS")
     log(f"Output: {OUTPUT_DIR / 'geosite.dat'}")
     log("")
     log("Categories included:")
@@ -358,3 +358,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

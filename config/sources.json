@@ -1,8 +1,9 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "last_updated": "2026-12-15",
   "geoip": {
     "primary_source": {
+      "name": "ip66-mmdb",
       "file": "ip66.mmdb",
       "location": "D:\\Geoip&Geosites Database\\database\\ip66.mmdb",
       "format": "mmdb",
@@ -10,8 +11,43 @@
       "verified": true,
       "has_jp_data": true,
       "country_field_path": "country.iso_code",
-      "notes": "Valid MMDB with confirmed JP records"
-    }
+      "status": "active",
+      "notes": "Primary source: Valid MMDB with confirmed JP records, tested in V2RayNG"
+    },
+    "comparison_sources": [
+      {
+        "name": "metacubex-geoip-lite",
+        "url": "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.dat",
+        "repository": "https://github.com/MetaCubeX/meta-rules-dat",
+        "format": "dat",
+        "format_internal": "xray_geoip_protobuf",
+        "verified": true,
+        "has_jp_data": true,
+        "jp_cidr_count": 3797,
+        "output_file": "jp-metacubex.dat",
+        "output_size_kb": 44.67,
+        "sha256": "81F58BF3724274A124D4A4C4DE38ED7961668D921CA4CEEB18D7E7F287CA58C0",
+        "downloaded": "2026-12-15",
+        "status": "inspected_available_as_lightweight_alternative",
+        "priority": 1,
+        "intended_use": "Charter v1.1 primary source inspected; lightweight alternative for resource-constrained devices",
+        "comparison_result": "Current ip66.mmdb has 2.6x more CIDRs (9954 vs 3797); keeping ip66.mmdb as primary for broader coverage",
+        "notes": "Xray-compatible, curated lite version focusing on major ISPs"
+      },
+      {
+        "name": "existing-geoip-dat",
+        "file": "geoip.dat",
+        "location": "D:\\Geoip&Geosites Database\\database\\geoip.dat",
+        "format": "dat",
+        "format_internal": "protobuf_xray_compatible",
+        "verified": true,
+        "has_jp_data": true,
+        "jp_cidr_count": 18227,
+        "status": "available_for_comparison",
+        "priority": 2,
+        "notes": "Local existing geoip.dat with 18,227 JP CIDRs, can be used as comparison reference"
+      }
+    ]
   },
   "geosite": {
     "sources": [

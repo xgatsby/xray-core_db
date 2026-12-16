@@ -16,7 +16,6 @@ domain-db/
 
 # Personal config files (V2RayNG, Xray-core configs)
 vlessreality_exclave.json
-vlessreality_with_custom_dat.json
 *_exclave.json
 *_custom*.json
 *personal*.json
