@@ -1,116 +1,194 @@
-# xray-core_db
+# Japan GeoIP & Geosite Database untuk Xray-core
 
-GeoIP & Geosite Database untuk Xray-core - Japan Only, IPv4 Only
+Database GeoIP dan Geosite khusus Jepang yang dibangun dari sumber URL/GitHub untuk digunakan di Xray-core/V2RayNG.
 
-## Tujuan
+## 🎯 Output Files
 
-Menghasilkan database GeoIP dan Geosite Jepang yang:
-- ✅ Valid dan dapat dibaca Xray-core
-- ✅ Berdampak signifikan di V2RayNG routing
-- ✅ Ringan, terpelihara, dan mudah diupdate
+- **geoip.dat** (44.67 KB) - Japan IPv4 only, 3,797 CIDRs
+- **geosite.dat** (9.56 KB) - Categories: `jp` dan `geo-jp`
 
-## Output
+## 📦 Sources (All from URL/GitHub)
 
-Dua file runtime:
-- `geoip.dat` - IPv4 addresses classified as Japan (kategori: `jp`)
-- `geosite.dat` - Japanese domains (kategori: `jp` dan `geo-jp`)
+### GeoIP
+1. **Primary**: [MetaCubeX meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) - `geoip-lite.dat`
+2. **Comparison**: [Loyalsoldier geoip](https://github.com/Loyalsoldier/geoip) - `jp.dat`
+3. **Comparison**: [V2Fly geoip](https://github.com/v2fly/geoip) - `geoip.dat`
 
-## Status Proyek
+### Geosite
+1. **jp category**: [V2Fly domain-list-community](https://github.com/v2fly/domain-list-community)
+2. **geo-jp category**: [Team CloudChaser domain-db](https://github.com/Team-CloudChaser/domain-db)
 
-**Current Phase:** Tahap 3 - Build Geosite ✅
+## 🚀 Usage
 
-- ✅ Struktur folder dibuat
-- ✅ Inspection script dibuat
-- ✅ Database `ip66.mmdb` terverifikasi valid untuk GeoIP JP
-- ✅ **GeoIP `jp.dat` berhasil dibuild** (97.21 KB)
-- ✅ **Geosite `geosite.dat` berhasil dibuild** (9.56 KB, 2 kategori: jp & geo-jp)
-- ⚠️  **Perlu testing di Xray-core/V2RayNG untuk validasi runtime kedua file**
-- ⏳ Siap untuk testing & deployment
+### Quick Start - Android V2RayNG
 
-## Struktur Folder
+**Download database dari GitHub raw URL:**
 
 ```
-xray-core_db/
-├── config/          # Konfigurasi sumber data
-├── scripts/         # Script inspection dan build
-├── output/          # Hasil build .dat (tidak di-commit)
-├── logs/            # Laporan inspeksi (tidak di-commit)
-└── docs/            # Dokumentasi
+https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geoip.dat
+https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geosite.dat
 ```
 
-Detail lengkap: [docs/STRUCTURE.md](docs/STRUCTURE.md)
+**Setup di V2RayNG:**
+1. Settings → Geo asset files
+2. Geo IP file → Download from URL → paste URL geoip.dat
+3. Geo Site file → Download from URL → paste URL geosite.dat
 
-## Quick Start
+**Routing rules:**
+- Domain: `ext:geosite.dat:jp`, `ext:geosite.dat:geo-jp`
+- IP: `ext:geoip.dat:jp`
 
-### 1. Inspeksi Database
+See [README_ANDROID.md](README_ANDROID.md) for detailed guide.
+
+## 🔧 Build from Source
+
+### Prerequisites
+- Python 3.8+
+- Git
+- Go 1.19+ (for geosite compilation)
+
+### Build Pipeline
 
 ```bash
-python scripts/inspect_database.py
+# Clone repository
+git clone https://github.com/xgatsby/xray-core_db.git
+cd xray-core_db
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Run complete build pipeline (downloads all sources from URLs)
+python scripts/build_all_from_urls.py
 ```
 
-Hasil: `logs/inspection_report.txt`
+Output files will be in `output/` directory:
+- `geoip.dat` - GeoIP database
+- `geosite.dat` - Geosite database
+- `*.sha256sum` - Checksums
 
-### 2. Review Sumber yang Valid
+### Individual Builds
 
-Lihat: [docs/SOURCES.md](docs/SOURCES.md)
-
-### 2. Build GeoIP
-
+**GeoIP only:**
 ```bash
-python scripts/build_geoip.py
+python scripts/download_metacubex.py
+python scripts/build_geoip_from_metacubex.py
 ```
 
-Output: `output/jp.dat` (97.21 KB)
-
-### 3. Build Geosite
-
+**Geosite only:**
 ```bash
 python scripts/build_geosite.py
 ```
 
-Output: `output/geosite.dat` (9.56 KB)
+## 📊 Database Details
 
-### 4. Validate Files
+### GeoIP (geoip.dat)
+- **Source**: MetaCubeX geoip-lite.dat
+- **Category**: `jp`
+- **CIDRs**: 3,797 Japan IPv4 ranges
+- **Size**: 44.67 KB
+- **Format**: Xray-core protobuf
+- **SHA256**: `81F58BF3724274A124D4A4C4DE38ED7961668D921CA4CEEB18D7E7F287CA58C0`
 
-```bash
-python scripts/validate_geoip.py
-python scripts/validate_geosite.py
+### Geosite (geosite.dat)
+- **Sources**: V2Fly domain-list-community + CloudChaser domain-db
+- **Categories**: 
+  - `jp`: General Japanese services (banking, e-commerce, social, media)
+  - `geo-jp`: Geo-restricted streaming services
+- **Size**: 9.56 KB
+- **Format**: Xray-core protobuf
+- **SHA256**: `FDB53E81DCFAEB89F035552D7F8A8DF351CE62A9B0E022356F1D35CAD7E6450B`
+
+### Coverage
+
+**GeoIP (jp category):**
+- All major Japan ISPs and networks
+- Curated lightweight version
+- IPv4 only
+
+**Geosite (jp category):**
+- category-bank-jp (Japanese banks)
+- pixiv, dmm, rakuten (e-commerce)
+- line, mixi (social media)
+- niconico (video streaming)
+- softbank (telecom)
+- category-ntp-jp (NTP servers)
+
+**Geosite (geo-jp category):**
+- abema.tv, hulu.jp (geo-restricted streaming)
+- Other geo-blocked Japanese services
+
+## 🔄 Update Process
+
+The build pipeline automatically downloads the latest versions from upstream sources:
+
+1. **MetaCubeX geoip-lite.dat** - Downloaded from CDN
+2. **V2Fly domain-list-community** - Git pull latest commit
+3. **CloudChaser domain-db** - Git pull latest commit
+
+Re-run `python scripts/build_all_from_urls.py` to rebuild with latest sources.
+
+## 📁 Project Structure
+
+```
+xray-core_db/
+├── output/              # Built database files
+│   ├── geoip.dat
+│   ├── geosite.dat
+│   └── *.sha256sum
+├── scripts/             # Build scripts
+│   ├── build_all_from_urls.py      # Complete pipeline
+│   ├── build_geoip_from_metacubex.py
+│   ├── build_geosite.py
+│   ├── download_metacubex.py
+│   └── validate_*.py
+├── config/              # Source configurations
+│   └── sources.json
+├── docs/                # Documentation
+│   ├── ANDROID_USAGE.md
+│   ├── BUILD_GEOIP.md
+│   └── BUILD_GEOSITE.md
+└── README.md
 ```
 
-Hasil: Checksums dan basic validation
+## 🎯 Charter Compliance
 
-### 5. Test dengan Xray-core (Manual)
+This project follows [xray-core_db-project-charter-v1.1.md](xray-core_db-project-charter-v1.1.md):
 
-Copy kedua file ke Xray-core assets directory dan configure routing.
+- ✅ Japan-only focus
+- ✅ IPv4-only GeoIP
+- ✅ All sources from URL/GitHub (no local MMDB dependency)
+- ✅ MetaCubeX as primary GeoIP source
+- ✅ V2Fly + CloudChaser for Geosite
+- ✅ Xray-core compatible format
+- ✅ Reproducible build process
 
-## Prinsip Proyek
+See [xray-core_db-sources-v1.0.json](xray-core_db-sources-v1.0.json) for complete source specifications.
 
-- **Fokus hasil:** File `.dat` yang valid dan berdampak di Xray-core
-- **Sederhana:** Proses minimal, dependensi minimal
-- **Ketepatan > Kuantitas:** Data yang benar, bukan yang banyak
-- **Sumber jelas:** Setiap input terverifikasi dan terdokumentasi
-- **Tidak menebak:** Klasifikasi dari sumber terpercaya, bukan asumsi
+## 📝 License
 
-## Requirements
+Database sources have their own licenses:
+- MetaCubeX meta-rules-dat: [License](https://github.com/MetaCubeX/meta-rules-dat/blob/master/LICENSE)
+- V2Fly domain-list-community: [MIT](https://github.com/v2fly/domain-list-community/blob/master/LICENSE)
+- CloudChaser domain-db: [License](https://github.com/Team-CloudChaser/domain-db/blob/main/LICENSE)
 
-- Python 3.7+
-- `maxminddb` library untuk membaca MMDB: `pip install maxminddb`
+This project's build scripts: MIT License
 
-## Repository
+## 🔗 Links
 
-**Local:** `D:\Geoip&Geosites Database\xray-core_db`  
-**Remote:** `https://github.com/xgatsby/xray-core_db`  
-**Database:** `D:\Geoip&Geosites Database\database` (tidak di-commit)
+- **GitHub Repository**: https://github.com/xgatsby/xray-core_db
+- **Raw Files**:
+  - geoip.dat: https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geoip.dat
+  - geosite.dat: https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geosite.dat
 
-## Dokumentasi
+## 📞 Support
 
-- [Struktur Folder](docs/STRUCTURE.md)
-- [Sumber Database](docs/SOURCES.md)
-- [Build GeoIP](docs/BUILD_GEOIP.md) ✅
-- [Build Geosite](docs/BUILD_GEOSITE.md) ✅
-- [Project Charter](xray-core_db-project-charter-v1.0.md) (jika ada di root)
+For issues or questions:
+- Open an issue: https://github.com/xgatsby/xray-core_db/issues
+- Check documentation: [docs/](docs/)
 
 ---
 
-**Last Updated:** 2026-12-15  
-**Version:** 0.3.0 (Tahap 3 completed - Both GeoIP & Geosite built)
+**Built with**: Python, Go, Git  
+**Target**: Xray-core via V2RayNG  
+**Region**: Japan (JP)  
+**Version**: 1.1
