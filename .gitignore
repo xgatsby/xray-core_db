@@ -1,42 +1,148 @@
-# Build outputs (allow output/*.dat for V2RayNG GitHub raw download)
-output/*.log
-*.log
+# ============================================================================
+# SENSITIVE FILES - NEVER COMMIT THESE!
+# ============================================================================
 
-# Allow these for V2RayNG remote download
-!output/jp.dat
-!output/geosite.dat
-
-# Temporary build files
-temp/
-
-# Cloned external repositories (tidak perlu di-commit)
-geoip/
-domain-list-community/
-domain-db/
-
-# Personal config files (V2RayNG, Xray-core configs)
+# Personal config files with credentials, keys, IDs, passwords
+# V2RayNG, Xray-core, Exclave configs
 vlessreality_exclave.json
+vlessreality_with_custom_dat.json
 *_exclave.json
 *_custom*.json
 *personal*.json
 *private*.json
+*_secret*.json
+*_credential*.json
+*_key*.json
+
+# Config directory sensitive files
+config/*_exclave.json
+config/*_custom*.json
+config/*personal*.json
+config/*private*.json
+config/*_secret*.json
+config/vlessreality*.json
+
+# Backup configs (may contain credentials)
+*.json.backup
+*.json.bak
+*.bak
+config/*.backup
+
+# ============================================================================
+# MARKDOWN FILES - Documentation (exclude all)
+# ============================================================================
+
+*.md
+*.markdown
+!README.md
+# Uncomment below if you want to allow specific docs
+# !docs/README.md
+
+# ============================================================================
+# BUILD OUTPUTS
+# ============================================================================
+
+# Logs
+output/*.log
+*.log
+logs/*.log
+
+# Allow output .dat files (for GitHub raw download)
+!output/geoip.dat
+!output/geosite.dat
+!output/*.sha256sum
+!output/jp.dat
+!output/jp-metacubex.dat
+!output/geoip-local.dat
+
+# ============================================================================
+# TEMPORARY FILES
+# ============================================================================
+
+# Build temp
+temp/
+*.download
+*.tmp
+*.tmp.json
+*.temp
+
+# ============================================================================
+# EXTERNAL SOURCES (cloned repos)
+# ============================================================================
+
+# Cloned repositories
+geoip/
+domain-list-community/
+domain-db/
+
+# ============================================================================
+# LANGUAGE SPECIFIC
+# ============================================================================
 
 # Python
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+.Python
 venv/
 .venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
 
-# Temporary files
-*.tmp
-*.temp
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+go.sum
+
+# Node
+node_modules/
+package-lock.json
+
+# ============================================================================
+# DATABASE FILES
+# ============================================================================
+
+# Large MMDB files (download separately)
+*.mmdb
+*.mmdb.gz
+
+# Legacy GeoIP files
+*.dat.gz
+*.csv.gz
+
+# ============================================================================
+# SYSTEM FILES
+# ============================================================================
+
 .DS_Store
 Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
 
-# Large source databases (keep locally, don't commit)
-# Users download these separately
-*.mmdb
+# ============================================================================
+# TEST & LOGS
+# ============================================================================
 
-# Test artifacts
 test_results/
+logs/*.json
+logs/*manifest*.json
+!logs/README.md
+
+# ============================================================================
+# ARCHIVES
+# ============================================================================
+
+*.zip
+*.tar.gz
+*.rar
+*.7z
+source code.zip
