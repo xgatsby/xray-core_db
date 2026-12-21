@@ -1,0 +1,127 @@
+{
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "tcp",
+        "tag": "dns-remote",
+        "server": "1.1.1.1",
+        "server_port": 53,
+        "detour": "hysteria2-JP"
+      }
+    ],
+    "final": "dns-remote",
+    "strategy": "ipv4_only"
+  },
+  "http_clients": [
+    {
+      "tag": "proxy-http",
+      "detour": "hysteria2-JP"
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "mtu": 1400,
+      "auto_route": true,
+      "stack": "gvisor",
+      "include_package": [
+        "com.mobile.legends"
+      ]
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "hysteria2",
+      "tag": "hysteria2-JP",
+      "server": "52.198.52.157",
+      "server_port": 4443,
+      "password": "GANTI_DENGAN_PASSWORD_HY2_BARU",
+      "bbr_profile": "standard",
+      "disable_chrome_parrot": false,
+      "obfs": {
+        "type": "gecko",
+        "password": "GANTI_DENGAN_PASSWORD_GECKO_BARU"
+      },
+      "tls": {
+        "enabled": true,
+        "server_name": "xxxgatsby.dpdns.org",
+        "insecure": false,
+        "alpn": [
+          "h3"
+        ]
+      }
+    }
+  ],
+  "route": {
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "geosite-jp",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geosite-jp.srs",
+        "http_client": "proxy-http"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-geo-jp",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geosite-geo-jp.srs",
+        "http_client": "proxy-http"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-jp",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/xgatsby/xray-core_db/main/output/geoip-jp.srs",
+        "http_client": "proxy-http"
+      }
+    ],
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "action": "reject",
+        "method": "drop"
+      },
+      {
+        "ip_cidr": [
+          "0.0.0.0/8",
+          "10.0.0.0/8",
+          "100.64.0.0/10",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "172.16.0.0/12",
+          "192.0.0.0/24",
+          "192.0.2.0/24",
+          "192.88.99.0/24",
+          "192.168.0.0/16",
+          "198.18.0.0/15",
+          "198.51.100.0/24",
+          "203.0.113.0/24",
+          "224.0.0.0/4",
+          "240.0.0.0/4",
+          "::/0"
+        ],
+        "action": "reject",
+        "method": "drop"
+      }
+    ],
+    "final": "hysteria2-JP",
+    "default_domain_resolver": "dns-remote"
+  }
+}
