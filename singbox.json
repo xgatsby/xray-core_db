@@ -57,6 +57,9 @@
         "insecure": false,
         "alpn": [
           "h3"
+        ],
+        "certificate": [
+          "9628EC00B1B1B7AB12927D72D6C3C086211E63A12A5D4C820F57132B0D50F79D"
         ]
       }
     }
